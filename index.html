@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emily Cristine — Portfolio</title>
+    <style>
+        :root {
+            --purple-deep: #1a0a2e;
+            --purple-dark: #2d1354;
+            --purple-mid: #6b2fa0;
+            --purple-bright: #9b59e8;
+            --purple-light: #c084fc;
+            --purple-pale: #e9d5ff;
+            --purple-glow: #a855f7;
+            --lavender: #d8b4fe;
+            --accent-pink: #e879f9;
+            --accent-rose: #f0abfc;
+            --white: #faf5ff;
+            --text-body: #c4b5d4;
+            --text-muted: #8b6ba8;
+            --card-bg: rgba(45, 19, 84, 0.4);
+            --card-border: rgba(168, 85, 247, 0.2);
+            --gradient-main: linear-gradient(135deg, #9b59e8 0%, #e879f9 100%);
+            --gradient-bg: radial-gradient(ellipse at top left, #2d1354 0%, #1a0a2e 50%, #0d0618 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--purple-deep);
+            color: var(--text-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+       
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 100;
+            padding: 22px 0;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        header.sticky {
+            background: rgba(13, 6, 24, 0.92);
+            backdrop-filter: blur(20px);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        header .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: var(--purple-light); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 38px;
+        }
+
+        nav a {
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--purple-light);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover { color: var(--white); }
+        nav a:hover::after { width: 100%; }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: var(--gradient-bg);
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: floatOrb 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: rgba(107, 47, 160, 0.3);
+            top: -100px; left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 350px; height: 350px;
+            background: rgba(232, 121, 249, 0.2);
+            bottom: -50px; right: 10%;
+            animation-delay: -3s;
+        }
+
+        .orb-3 {
+            width: 250px; height: 250px;
+            background: rgba(168, 85, 247, 0.25);
+            top: 40%; left: 40%;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(20px, -30px) scale(1.05); }
+            66% { transform: translate(-15px, 20px) scale(0.95); }
+        }
+
+        .hero .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text { flex: 1; }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--purple-light);
+            margin-bottom: 24px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background: var(--purple-light);
+        }
+
+        .hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 88px;
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -3px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .hero-name em {
+            font-style: italic;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-role {
+            font-size: 15px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: var(--text-body);
+            line-height: 1.85;
+            max-width: 480px;
+            margin-bottom: 45px;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 38px;
+            background: var(--gradient-main);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.35);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 50px rgba(168, 85, 247, 0.55);
+        }
+
+        .hero-image-wrap {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-photo {
+            width: 400px;
+            height: 500px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            position: relative;
+            z-index: 2;
+            border: 2px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .hero-photo-glow {
+            position: absolute;
+            inset: -20px;
+            background: var(--gradient-main);
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            opacity: 0.15;
+            filter: blur(30px);
+            animation: pulse 5s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(1.05); }
+        }
+
+        .hero-tags {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+        }
+
+        .tag {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--lavender);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag i { color: var(--purple-light); font-size: 11px; }
+
+        
+        .about {
+            padding: 120px 0;
+            background: linear-gradient(180deg, #0d0618 0%, #1a0a2e 100%);
+            position: relative;
+        }
+
+        .about .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-content { flex: 1; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--purple-light);
+            margin-bottom: 16px;
+        }
+
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading em {
+            font-style: italic;
+            color: var(--purple-light);
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-body);
+            margin-bottom: 40px;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            border-color: var(--purple-bright);
+            transform: translateY(-3px);
+        }
+
+        .info-card-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(168, 85, 247, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-card-icon i {
+            font-size: 18px;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-card-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .info-card-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .about-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-photo {
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--gradient-main);
+            padding: 22px 28px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.4);
+        }
+
+        .about-badge h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .about-badge p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        
+        .portfolio {
+            padding: 120px 0;
+            background: linear-gradient(180deg, #1a0a2e 0%, #0d0618 100%);
+        }
+
+        .portfolio .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 480px;
+            margin: 0 auto;
+            margin-top: 12px;
+        }
+
+        .art-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+
+        .art-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+        }
+
+        .art-item:first-child {
+            grid-row: span 2;
+        }
+
+        .art-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .art-item:first-child img {
+            height: 600px;
+        }
+
+        .art-item:not(:first-child) img {
+            height: 290px;
+        }
+
+        .art-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .art-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 10, 46, 0.9) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+        }
+
+        .art-item:hover .art-overlay {
+            opacity: 1;
+        }
+
+        .art-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--white);
+            font-style: italic;
+        }
+
+        
+        .skills {
+            padding: 120px 0;
+            background: linear-gradient(180deg, #0d0618 0%, #1a0a2e 100%);
+        }
+
+        .skills .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 70px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 36px 32px;
+            transition: all 0.35s ease;
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: var(--gradient-main);
+            transform: scaleX(0);
+            transition: transform 0.35s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 20px 60px rgba(107, 47, 160, 0.25);
+        }
+
+        .skill-card:hover::before { transform: scaleX(1); }
+
+        .skill-icon-wrap {
+            width: 68px;
+            height: 68px;
+            background: rgba(168, 85, 247, 0.12);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .skill-icon-wrap i {
+            font-size: 28px;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .skill-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .skill-bar {
+            height: 4px;
+            background: rgba(168, 85, 247, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: var(--gradient-main);
+            border-radius: 10px;
+        }
+
+        
+        .contact {
+            padding: 120px 0;
+            background: linear-gradient(180deg, #1a0a2e 0%, #0d0618 100%);
+        }
+
+        .contact .inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .contact-cards {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 36px 28px;
+            flex: 1;
+            min-width: 220px;
+            transition: all 0.3s;
+            backdrop-filter: blur(12px);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--purple-bright);
+        }
+
+        .contact-card i {
+            font-size: 30px;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .contact-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 50px;
+        }
+
+        .social-btn {
+            width: 52px;
+            height: 52px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-body);
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--gradient-main);
+            color: var(--white);
+            border-color: transparent;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        
+        footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        
+        @media (max-width: 991px) {
+            nav { display: none; }
+            .menu-toggle { display: block; }
+
+            .hero .inner, .about .inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .hero-name { font-size: 62px; }
+            .hero-desc { margin: 0 auto 40px; }
+            .hero-photo { width: 300px; height: 380px; }
+            .hero-tags { right: 0; top: auto; bottom: -30px; flex-direction: row; transform: none; }
+
+            .about-info-list { grid-template-columns: 1fr; }
+            .info-cards { grid-template-columns: 1fr; }
+            .about-photo { max-width: 340px; }
+
+            .art-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .art-item:first-child { grid-row: span 1; }
+            .art-item:first-child img { height: 300px; }
+            .art-item:not(:first-child) img { height: 240px; }
+
+            .skills-grid { grid-template-columns: 1fr; }
+            .section-heading { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="inner">
+            <a class="logo" href="#">Emily<span>.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#portfolio">Artes</a></li>
+                    <li><a href="#skills">Habilidades</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    
+    <section class="hero" id="home">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="inner">
+            <div class="hero-text">
+                <span class="hero-eyebrow">Olá, eu sou</span>
+                <h1 class="hero-name">Emily<br><em>Cristine</em></h1>
+                <p class="hero-role">Artista & Estudante de TI</p>
+                <p class="hero-desc">Apaixonada por arte, tecnologia e criatividade. Pinto telas, estudo Técnico em Informática no IFMG-SJE e acredito que código e pincel são dois jeitos de criar mundos.</p>
+                <a class="hero-btn" href="#portfolio">Ver minhas artes <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image-wrap">
+                <div class="hero-photo-glow"></div>
+                <img src="img\WhatsApp Image 2026-04-24 at 08.14.41.jpeg" alt="Emily Cristine" class="hero-photo">
+                <div class="hero-tags">
+                    <div class="tag"><i class="fas fa-palette"></i> Pintora</div>
+                    <div class="tag"><i class="fas fa-laptop-code"></i> Dev</div>
+                    <div class="tag"><i class="fas fa-school"></i> IFMG</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="about" id="about">
+        <div class="inner">
+            <div class="about-visual">
+                <img src="img/WhatsApp Image 2026-04-24 at 08.14.41.jpeg" alt="Emily" class="about-photo">
+                <div class="about-badge">
+                    <h3>3°</h3>
+                    <p>Ano IFMG</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-label">Sobre Mim</span>
+                <h2 class="section-heading">Quem é<br><em>a Emily?</em></h2>
+                <p class="about-text">Sou estudante do 3° ano do Técnico em Informática no IFMG São João Evangelista. Além de mergulhar no mundo da tecnologia, sou apaixonada por artes visuais — pinto telas, crio ilustrações e transformo ideias em obras únicas. Meu roxo favorito aparece em tudo que faço!</p>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fas fa-user"></i></div>
+                        <div>
+                            <span class="info-card-label">Nome</span>
+                            <span class="info-card-value">Emily Cristine C. Chaves</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fas fa-school"></i></div>
+                        <div>
+                            <span class="info-card-label">Escola</span>
+                            <span class="info-card-value">IFMG — SJE</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div>
+                            <span class="info-card-label">Curso</span>
+                            <span class="info-card-value">Tec. em Informática</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fas fa-heart"></i></div>
+                        <div>
+                            <span class="info-card-label">Paixão</span>
+                            <span class="info-card-value">Arte em Tela</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="portfolio" id="portfolio">
+        <div class="inner">
+            <div class="section-header">
+                <span class="section-label">Portfólio</span>
+                <h2 class="section-heading" style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;color:var(--white);letter-spacing:-1.5px;">Algumas <em style="font-style:italic;color:var(--purple-light);">Obras</em></h2>
+                <p>Uma seleção de pinturas e artes criadas com amor e muita tinta</p>
+            </div>
+            <div class="art-grid">
+                <div class="art-item">
+                    <img src="img\WhatsApp Image 2026-04-24 at 08.20.22 (1).jpeg" alt="Girl in Red - Arte">
+                    <div class="art-overlay"><span class="art-label">Girl in Red — Pintura em Tela</span></div>
+                </div>
+                <div class="art-item">
+                    <img src="img\WhatsApp Image 2026-04-24 at 08.20.22.jpeg" alt="Arraia Cósmica">
+                    <div class="art-overlay"><span class="art-label">Arraia Cósmica</span></div>
+                </div>
+                <div class="art-item">
+                    <img src="img\WhatsApp Image 2026-04-24 at 08.20.23.jpeg" alt="Borboleta Branca">
+                    <div class="art-overlay"><span class="art-label">Borboleta — Acrílica</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="skills" id="skills">
+        <div class="inner">
+            <div class="section-header">
+                <span class="section-label">Habilidades</span>
+                <h2 class="section-heading" style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;color:var(--white);letter-spacing:-1.5px;">O que eu <em style="font-style:italic;color:var(--purple-light);">faço</em></h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon-wrap"><i class="fas fa-palette"></i></div>
+                    <h3>Pintura em Tela</h3>
+                    <p>Acrílica, aquarela e mixed media. Cada tela é uma história nova pintada com emoção.</p>
+                    <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon-wrap"><i class="fas fa-pen-nib"></i></div>
+                    <h3>Ilustração</h3>
+                    <p>Criação artística livre, lettering e composições visuais autorais.</p>
+                    <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon-wrap"><i class="fas fa-pen-nib"></i></div>
+                    <h3>TI</h3>
+                    <p>Aprendizado de programação, manutenção, e redes.</p>
+                    <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon-wrap"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Criatividade</h3>
+                    <p>Transformar ideias em realidade visual — seja num canvas ou numa tela de computador.</p>
+                    <div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon-wrap"><i class="fas fa-brain"></i></div>
+                    <h3>Aprendizado</h3>
+                    <p>Curiosa por natureza, sempre em busca de novas técnicas e conhecimentos.</p>
+                    <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon-wrap"><i class="fas fa-users"></i></div>
+                    <h3>Trabalho em Equipe</h3>
+                    <p>Comunicação e colaboração — pilares do meu desenvolvimento acadêmico.</p>
+                    <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="contact" id="contact">
+        <div class="inner">
+            <span class="section-label">Contato</span>
+            <h2 class="section-heading" style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;color:var(--white);letter-spacing:-1.5px;">Vamos <em style="font-style:italic;color:var(--purple-light);">conversar</em></h2>
+            <p style="color:var(--text-muted);margin-top:12px;">Gostou do portfólio? Entra em contato!</p>
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>E-mail</h3>
+                    <p>emilycris1314@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Localização</h3>
+                    <p>São João Evangelista, MG</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-school"></i>
+                    <h3>Instituição</h3>
+                    <p>IFMG — Campus SJE</p>
+                </div>
+            </div>
+            <div class="social-row">
+                <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Emily Cristine Costa Chaves. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('sticky', window.scrollY > 80);
+        });
+    </script>
+</body>
+</html>
